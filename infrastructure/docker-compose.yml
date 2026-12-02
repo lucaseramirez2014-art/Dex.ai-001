@@ -1,0 +1,40 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: dex_ai_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dex
+      POSTGRES_PASSWORD: dex_local_dev
+      POSTGRES_DB: dex_ai
+    ports:
+      - '5432:5432'
+    volumes:
+      - dex_pgdata:/var/lib/postgresql/data
+      - ./sql/001_foundation_schema.sql:/docker-entrypoint-initdb.d/001_foundation_schema.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U dex -d dex_ai']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: dex_ai_redis
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    command: ['redis-server', '--appendonly', 'yes']
+    volumes:
+      - dex_redisdata:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  dex_pgdata:
+  dex_redisdata:

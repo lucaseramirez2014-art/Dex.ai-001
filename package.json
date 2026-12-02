@@ -1,0 +1,28 @@
+{
+  "name": "dex-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dex.ai — Multi-Model AI Platform (Chat, Arena, Council, Research, Studio, Memory, Model Hub)",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc --build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev:web": "npm --workspace=@dex-ai/web run dev",
+    "dev:api": "npm --workspace=@dex-ai/api run dev",
+    "build:web": "npm --workspace=@dex-ai/web run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

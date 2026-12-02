@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "jsx": "react-jsx",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "rootDir": "./src",
+    "outDir": "./dist"
+  },
+  "references": [
+    { "path": "../../packages/config" },
+    { "path": "../../packages/design-system" },
+    { "path": "../../packages/validation" },
+    { "path": "../../packages/vectorbrowse-sdk" },
+    { "path": "../../packages/ui" }
+  ],
+  "include": ["src/**/*"]
+}

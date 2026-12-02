@@ -1,0 +1,23 @@
+{
+  "name": "@dex-ai/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "scripts": {
+    "dev": "node --import tsx ./src/index.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@dex-ai/config": "*",
+    "@dex-ai/database": "*",
+    "@dex-ai/memory": "*",
+    "@dex-ai/model-gateway": "*",
+    "@dex-ai/orchestrator": "*",
+    "@dex-ai/validation": "*",
+    "@dex-ai/vectorbrowse-sdk": "*",
+    "@fastify/cors": "^10.0.1",
+    "fastify": "^5.1.0",
+    "zod": "^3.24.1"
+  }
+}
